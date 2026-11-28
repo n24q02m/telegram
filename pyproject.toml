@@ -28,11 +28,11 @@ classifiers = [
 dependencies = [
     # Standalone FastMCP: hull's HTTP transport mounts `FastMCP.http_app()`.
     # Range matches hull's own pin.
-    "fastmcp>=4.2.2,<5",
+    "fastmcp>=4.2.4,<5",
     "n24q02m-hull>=0.12.0,<0.13",
     "httpx>=0.28.1",
     "telethon>=1.46.0",
-    "pydantic>=2.14.3,<2.15",
+    "pydantic>=2.14.4,<2.15",
     # 2.15 warns while constructing MCP SDK Settings; lift after upstream rebuilds its model.
     "pydantic-settings>=2.14.2,<2.15",
     "loguru>=0.8.0",
@@ -48,7 +48,7 @@ dev = [
     "pytest-timeout>=2.4.0",
     "pytest-cov>=7.1.0",
     "pytest-xdist>=3.8.0",
-    "ruff>=0.17.5",
+    "ruff>=0.17.6",
     "ty>=0.0.107",
     "pre-commit>=4.7.0",
 ]
