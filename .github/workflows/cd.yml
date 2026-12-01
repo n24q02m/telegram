@@ -10,16 +10,18 @@ on:
         options:
           - beta
           - stable
+      publish_existing_tag:
+        description: "Recovery only: publish an already-created tag (e.g. v4.28.0), skipping semantic-release. Use when the auto-computed version's tag name is permanently reserved by a GitHub immutable release."
+        required: false
+        type: string
+        default: ""
       legacy_final_note:
         description: "One-time: also publish the FINAL better-telegram-mcp stub (legacy/better-telegram-mcp: rename note + legacy better-telegram-mcp command, depends on n24q02m-telegram) before the old PyPI project freezes. Set true only on the first n24q02m-telegram release."
         required: false
         type: boolean
         default: false
 
-permissions:
-  contents: write
-  packages: write
-  id-token: write
+permissions: {}
 
 env:
   # Release lane: dispatch-only (release_type=beta, then stable); a push never releases.
@@ -39,8 +41,12 @@ jobs:
     name: Verify README registry metadata
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
@@ -52,27 +58,34 @@ jobs:
     name: Semantic Release
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     outputs:
-      released: ${{ steps.release.outputs.released }}
-      tag: ${{ steps.release.outputs.tag }}
-      version: ${{ steps.release.outputs.version }}
-      is_prerelease: ${{ steps.release.outputs.is_prerelease }}
+      released: ${{ steps.release.outputs.released || steps.forced.outputs.released }}
+      tag: ${{ steps.release.outputs.tag || steps.forced.outputs.tag }}
+      version: ${{ steps.release.outputs.version || steps.forced.outputs.version }}
+      is_prerelease: ${{ steps.release.outputs.is_prerelease || steps.forced.outputs.is_prerelease }}
+      # Recovery only: draft, published or none, see the forced step.
+      release_state: ${{ steps.forced.outputs.release_state }}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+          disable-telemetry: true
 
       - name: Generate GitHub App Token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ vars.CI_APP_ID }}
           private-key: ${{ secrets.CI_APP_KEY }}
+          permission-contents: write
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ steps.app-token.outputs.token }}
+          # Release job pushes via checkout auth and uploads zero artifacts.
+          token: ${{ steps.app-token.outputs.token }} # zizmor: ignore[artipacked]
           fetch-depth: 0
 
       # Dry-run PSR (no_operation_mode => --noop: no commit/tag/push/release) purely to
@@ -80,8 +93,9 @@ jobs:
       # BEFORE the real run creates a git tag or GitHub Release. Same action + SHA and
       # same prerelease inputs as the real step, run against the same untouched checkout,
       # so the computed version is identical.
-      - uses: n24q02m/better-semantic-release@f8b291132035115000d3905358f843fb801d35e9 # v1.13.3
+      - uses: n24q02m/better-semantic-release@d41a1f201db5de6a912f20291806a56ff6e3ec42 # v1.15.0
         id: dryrun
+        if: inputs.publish_existing_tag == ''
         with:
           github_token: ${{ steps.app-token.outputs.token }}
           prerelease: ${{ env.RELEASE_TYPE == 'beta' }}
@@ -95,7 +109,7 @@ jobs:
       # repo predating that check). released=false alone is not an error (it is
       # the normal outcome of a docs-only/chore-only window), so this only warns.
       - name: Warn if commits exist since last tag but PSR computed no release
-        if: steps.dryrun.outputs.released != 'true'
+        if: inputs.publish_existing_tag == '' && steps.dryrun.outputs.released != 'true'
         run: |
           set -uo pipefail
           highest_tag="$(git tag -l 'v*' | sort -V | tail -1)"
@@ -147,18 +161,79 @@ jobs:
           echo "::error::Could not verify whether ${PKG} ${COMPUTED_VERSION} exists on PyPI: ${URL} returned HTTP '${status:-<no response>}' (expected 200 or 404). Refusing to proceed so a genuine collision cannot slip through as a false 'free'. Re-run the release once the registry is reachable."
           exit 1
 
-      - uses: n24q02m/better-semantic-release@f8b291132035115000d3905358f843fb801d35e9 # v1.13.3
+      # Tag only. GitHub refuses new assets on an immutable release once it is
+      # published, so the release is created below as a draft, release-lock uploads
+      # into the draft and finalize-release publishes it after the last asset.
+      - uses: n24q02m/better-semantic-release@d41a1f201db5de6a912f20291806a56ff6e3ec42 # v1.15.0
         id: release
+        if: inputs.publish_existing_tag == ''
         with:
           github_token: ${{ steps.app-token.outputs.token }}
           prerelease: ${{ env.RELEASE_TYPE == 'beta' }}
           prerelease_token: beta
+          vcs_release: false
 
-      - uses: python-semantic-release/publish-action@99d4062dd393b5a7a62c5fe9ed78fb364b5674f2 # v10.7.0
-        if: steps.release.outputs.released == 'true'
-        with:
-          github_token: ${{ steps.app-token.outputs.token }}
-          tag: ${{ steps.release.outputs.tag }}
+      - name: Create the draft GitHub release
+        if: inputs.publish_existing_tag == '' && steps.release.outputs.released == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          IS_PRERELEASE: ${{ steps.release.outputs.is_prerelease }}
+          RELEASE_NOTES: ${{ steps.release.outputs.release_notes }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$RELEASE_NOTES" > "$RUNNER_TEMP/release-notes.md"
+          flags=(--draft --verify-tag --title "$TAG" --notes-file "$RUNNER_TEMP/release-notes.md")
+          if [ "$IS_PRERELEASE" = "true" ]; then
+            flags+=(--prerelease)
+          fi
+          gh release create "$TAG" "${flags[@]}" --repo "$GITHUB_REPOSITORY"
+
+      # Recovery publishes whatever the tag still lacks. The registries are always
+      # published. The GitHub Release jobs run only while the tag's release is still
+      # a draft: a published immutable release takes no new asset, and a tag reserved
+      # by a deleted immutable release takes no new release.
+      - name: Use existing tag (immutable-release recovery)
+        id: forced
+        if: inputs.publish_existing_tag != ''
+        env:
+          # Through env, not interpolated into the script: `${{ }}` is expanded into the
+          # script text before the shell parses it, so an input is shell code there.
+          PUBLISH_EXISTING_TAG: ${{ inputs.publish_existing_tag }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          TAG="$PUBLISH_EXISTING_TAG"
+          VERSION="${TAG#v}"
+          git rev-parse -q --verify "refs/tags/$TAG" >/dev/null \
+            || { echo "::error::$TAG is not a tag in this repository"; exit 1; }
+          # A PyPI version is permanent, so the tag must build the version it names.
+          tagged="$(git show "$TAG:pyproject.toml" \
+            | python3 -c 'import sys, tomllib; print(tomllib.load(sys.stdin.buffer)["project"]["version"])')"
+          [ "$tagged" = "$VERSION" ] \
+            || { echo "::error::pyproject.toml at $TAG has version $tagged, not $VERSION"; exit 1; }
+          is_prerelease=false
+          if [[ "$VERSION" == *-* ]]; then
+            is_prerelease=true
+          fi
+          if is_draft="$(gh release view "$TAG" --json isDraft --jq .isDraft --repo "$GITHUB_REPOSITORY" 2>"$RUNNER_TEMP/release-view.err")"; then
+            if [ "$is_draft" = "true" ]; then state=draft; else state=published; fi
+          elif grep -qx 'release not found' "$RUNNER_TEMP/release-view.err"; then
+            state=none
+          else
+            cat "$RUNNER_TEMP/release-view.err" >&2
+            exit 1
+          fi
+          if [ "$state" != "draft" ]; then
+            echo "::notice::$TAG has no draft release (state: $state). Only the registries are published; requirements.lock, the GitHub Release and the tap bump are skipped."
+          fi
+          {
+            echo "released=true"
+            echo "tag=$TAG"
+            echo "version=$VERSION"
+            echo "is_prerelease=$is_prerelease"
+            echo "release_state=$state"
+          } >> "$GITHUB_OUTPUT"
 
   # =================== Publish to PyPI ===================
   publish-pypi:
@@ -170,17 +245,28 @@ jobs:
     # The trusted publisher for n24q02m-telegram is bound to this environment so it
     # never matches the old better-telegram-mcp publisher (same repo + workflow).
     environment: pypi
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+          disable-telemetry: true
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release.outputs.tag }}
+          persist-credentials: false
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-      - run: uv build
+        with:
+          enable-cache: false
+      - name: Set up Socket Firewall
+        uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall
+      - run: sfw uv build
       - name: Publish to PyPI
         run: uv publish
 
@@ -212,17 +298,25 @@ jobs:
       id-token: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+          disable-telemetry: true
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release.outputs.tag }}
+          persist-credentials: false
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: false
+      - name: Set up Socket Firewall
+        uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall
 
       - name: Build the legacy stub
-        run: uv build --out-dir dist-legacy legacy/better-telegram-mcp
+        run: sfw uv build --out-dir dist-legacy legacy/better-telegram-mcp
 
       # A PyPI version number can never be reused, so prove the artifact is the
       # intended stub before uploading: legacy name, bumped version, inactive
@@ -284,16 +378,21 @@ jobs:
             runner: ubuntu-24.04-arm
             artifact: linux-arm64
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 10
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+          disable-telemetry: true
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release.outputs.tag }}
+          persist-credentials: false
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
@@ -310,11 +409,13 @@ jobs:
           context: .
           platforms: ${{ matrix.platform }}
           outputs: type=image,"name=${{ env.DOCKERHUB_IMAGE }},${{ env.GHCR_IMAGE }}",push-by-digest=true,name-canonical=true,push=true
-          cache-from: type=gha,scope=${{ github.ref_name }}-${{ matrix.artifact }}
-          cache-to: type=gha,mode=max,scope=${{ github.ref_name }}-${{ matrix.artifact }}
-      - run: |
-          mkdir -p ${{ runner.temp }}/digests
-          echo "${{ steps.build.outputs.digest }}" > "${{ runner.temp }}/digests/${{ matrix.artifact }}"
+      - name: Export image digest
+        env:
+          DIGEST: ${{ steps.build.outputs.digest }}
+          ARTIFACT: ${{ matrix.artifact }}
+        run: |
+          mkdir -p "${RUNNER_TEMP}/digests"
+          printf '%s\n' "$DIGEST" > "${RUNNER_TEMP}/digests/${ARTIFACT}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: digest-${{ matrix.artifact }}
@@ -327,11 +428,15 @@ jobs:
     needs: [release, build-docker]
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+          disable-telemetry: true
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -354,27 +459,31 @@ jobs:
         run: |
           # Build tag lists based on release type
           if [ "$IS_PRERELEASE" = "true" ]; then
-            TAGS="beta ${VERSION}"
+            TAGS=(beta "$VERSION")
           else
             MAJOR=$(echo "$VERSION" | cut -d. -f1)
             MINOR=$(echo "$VERSION" | cut -d. -f1-2)
-            TAGS="latest ${VERSION} ${MINOR} ${MAJOR}"
+            TAGS=(latest "$VERSION" "$MINOR" "$MAJOR")
           fi
 
-          DIGESTS=$(cat ${{ runner.temp }}/digests/*)
+          mapfile -t DIGESTS < <(cat "${RUNNER_TEMP}"/digests/*)
 
           for IMAGE in "$DOCKERHUB_IMAGE" "$GHCR_IMAGE"; do
-            TAG_ARGS=""
-            for TAG in $TAGS; do
-              TAG_ARGS="$TAG_ARGS -t ${IMAGE}:${TAG}"
+            TAG_ARGS=()
+            for TAG in "${TAGS[@]}"; do
+              TAG_ARGS+=(-t "${IMAGE}:${TAG}")
             done
-            docker buildx imagetools create $TAG_ARGS \
-              $(echo "$DIGESTS" | xargs -I{} echo "${IMAGE}@{}")
+            MANIFEST_ARGS=()
+            for DIGEST in "${DIGESTS[@]}"; do
+              [ -n "$DIGEST" ] && MANIFEST_ARGS+=("${IMAGE}@${DIGEST}")
+            done
+            docker buildx imagetools create "${TAG_ARGS[@]}" "${MANIFEST_ARGS[@]}"
           done
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: README.md
+          persist-credentials: false
       - uses: peter-evans/dockerhub-description@1b9a80c056b620d92cedb9d9b5a223409c68ddfa # v5.0.0
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
@@ -389,27 +498,37 @@ jobs:
   release-lock:
     name: Attach requirements.lock
     needs: [release, publish-pypi]
-    if: needs.release.outputs.released == 'true'
+    if: >-
+      needs.release.outputs.released == 'true'
+      && (inputs.publish_existing_tag == '' || needs.release.outputs.release_state == 'draft')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+          disable-telemetry: true
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release.outputs.tag }}
+          persist-credentials: false
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: false
+      - name: Set up Socket Firewall
+        uses: SocketDev/action@ba6de6cc0565af1f42295590380973573297e31f # v1.3.2
+        with:
+          mode: firewall
       - name: Export the hash-pinned runtime lock
         run: uv export --frozen --no-dev --no-emit-project --no-header --format requirements-txt -o requirements.lock
       - name: Install from the lock with --require-hashes
         run: |
           uv venv --python 3.13 /tmp/lockcheck
-          uv pip install --python /tmp/lockcheck --require-hashes --no-deps -r requirements.lock
+          sfw uv pip install --python /tmp/lockcheck --require-hashes --no-deps -r requirements.lock
       - name: Upload and read back the release asset
         env:
           GH_TOKEN: ${{ github.token }}
@@ -423,6 +542,47 @@ jobs:
           [ "$want" = "$got" ] || { echo "::error::requirements.lock on $TAG does not match the export ($got != $want)"; exit 1; }
           echo "requirements.lock on $TAG: sha256 $got"
 
+  # =================== Publish the GitHub Release ===================
+  # The release stays a draft until PyPI has the version and every asset is
+  # attached: once published, an immutable release takes no further assets.
+  finalize-release:
+    name: Publish GitHub Release
+    needs: [release, publish-pypi, release-lock]
+    if: >-
+      needs.release.outputs.released == 'true'
+      && (inputs.publish_existing_tag == '' || needs.release.outputs.release_state == 'draft')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+          disable-telemetry: true
+
+      - name: Generate GitHub App Token
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ vars.CI_APP_ID }}
+          private-key: ${{ secrets.CI_APP_KEY }}
+          permission-contents: write
+
+      - name: Publish the draft and read it back
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          TAG: ${{ needs.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release edit "$TAG" --draft=false --repo "$GITHUB_REPOSITORY"
+          view="$(gh release view "$TAG" --json isDraft,isImmutable,assets --repo "$GITHUB_REPOSITORY")"
+          jq '{isDraft, isImmutable, assets: [.assets[].name]}' <<<"$view"
+          [ "$(jq -r .isDraft <<<"$view")" = "false" ] || { echo "::error::$TAG is still a draft"; exit 1; }
+          jq -e '[.assets[].name] | index("requirements.lock")' <<<"$view" >/dev/null \
+            || { echo "::error::$TAG was published without requirements.lock"; exit 1; }
+
   # =================== Bump Homebrew tap and Scoop bucket ===================
   # cd.yml in n24q02m/homebrew-tap and n24q02m/scoop-bucket owns the formula and
   # manifest rewrite (artifact URL, sha256, hash-pinned locks) and merges its own PR.
@@ -430,7 +590,9 @@ jobs:
   # check that the token can reach both workflows, since cd.yml takes stable only.
   bump-taps:
     name: Bump Homebrew tap and Scoop bucket
-    needs: [release, publish-pypi, release-lock]
+    # The tap and bucket read requirements.lock from the public release URL,
+    # which a draft does not serve.
+    needs: [release, publish-pypi, finalize-release]
     if: needs.release.outputs.released == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -440,9 +602,10 @@ jobs:
       VERSION: ${{ needs.release.outputs.version }}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+          disable-telemetry: true
 
       - name: Wait for PyPI to serve the release
         run: |
@@ -457,7 +620,7 @@ jobs:
 
       - name: Generate GitHub App Token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ vars.CI_APP_ID }}
           private-key: ${{ secrets.CI_APP_KEY }}
@@ -495,19 +658,25 @@ jobs:
     if: needs.release.outputs.released == 'true' && needs.release.outputs.is_prerelease != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+          disable-telemetry: true
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ needs.release.outputs.tag }}
+          persist-credentials: false
 
       - name: Update server.json version
+        env:
+          VERSION: ${{ needs.release.outputs.version }}
         run: |
-          VERSION="${{ needs.release.outputs.version }}"
           jq --arg v "$VERSION" '
             .version = $v |
             .packages = [.packages[] |
@@ -566,19 +735,23 @@ jobs:
     if: needs.release.outputs.released == 'true' && needs.release.outputs.is_prerelease != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions: {}
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+          disable-telemetry: true
 
       - name: Generate GitHub App Token
         id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ vars.CI_APP_ID }}
           private-key: ${{ secrets.CI_APP_KEY }}
+          owner: n24q02m
           repositories: claude-plugins
+          permission-actions: write
 
       - name: Dispatch plugin sync
         env:
