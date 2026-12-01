@@ -92,6 +92,8 @@ jobs:
           - os: macos-latest
             python-version: "3.14"
     runs-on: ${{ matrix.os }}
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
     defaults:
       run:
         shell: bash
