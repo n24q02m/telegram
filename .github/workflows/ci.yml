@@ -92,6 +92,9 @@ jobs:
           - os: macos-latest
             python-version: "3.14"
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     timeout-minutes: 30
 
     permissions:
