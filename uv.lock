@@ -4,8 +4,8 @@ requires-python = ">=3.11.5, <3.16"
 resolution-markers = [
     "python_full_version >= '3.15'",
     "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform == 'emscripten'",
     "python_full_version < '3.12' or (python_full_version >= '3.12' and python_full_version < '3.14' and sys_platform != 'emscripten')",
 ]
 
@@ -954,7 +954,7 @@ requires-dist = [
     { name = "cryptg", specifier = ">=0.6.1" },
     { name = "cryptography", specifier = ">=50.0.2" },
     { name = "fastmcp", specifier = ">=4.2.6,<5" },
-    { name = "httpx", specifier = ">=0.28.1" },
+    { name = "httpx", specifier = ">=0.29.0" },
     { name = "loguru", specifier = ">=0.8.0" },
     { name = "n24q02m-hull", specifier = ">=0.13.0,<0.14" },
     { name = "pydantic", specifier = ">=2.14.4,<2.15" },

@@ -14,7 +14,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 requires-python = "==3.13.*"
-dependencies = ["n24q02m-telegram>=4.26.1"]
+dependencies = ["n24q02m-telegram>=4.28.0"]
 
 [project.urls]
 Homepage = "https://github.com/n24q02m/telegram"
