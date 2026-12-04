@@ -30,7 +30,7 @@ dependencies = [
     # Range matches hull's own pin.
     "fastmcp>=4.2.6,<5",
     "n24q02m-hull>=0.13.0,<0.14",
-    "httpx>=0.28.1",
+    "httpx>=0.29.0",
     "telethon>=1.46.0",
     "pydantic>=2.14.4,<2.15",
     # 2.15 warns while constructing MCP SDK Settings; lift after upstream rebuilds its model.
