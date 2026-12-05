@@ -38,7 +38,7 @@ dependencies = [
     "loguru>=0.8.0",
     "cryptography>=50.0.2",
     "starlette>=1.10.0",
-    "uvicorn>=0.54.0",
+    "uvicorn>=0.55.0",
     "cryptg>=0.6.1",
 ]
 [dependency-groups]
