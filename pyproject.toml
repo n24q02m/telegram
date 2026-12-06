@@ -28,7 +28,7 @@ classifiers = [
 dependencies = [
     # Standalone FastMCP: hull's HTTP transport mounts `FastMCP.http_app()`.
     # Range matches hull's own pin.
-    "fastmcp>=4.2.6,<5",
+    "fastmcp>=4.2.7,<5",
     "n24q02m-hull>=0.13.0,<0.14",
     "httpx>=0.29.0",
     "telethon>=1.46.0",
@@ -74,7 +74,7 @@ build-backend = "hatchling.build"
 # n24q02m-hull is released by this stack and consumed right after release,
 # so it is exempt here and in renovate.json alike.
 exclude-newer = "7 days"
-exclude-newer-package = { n24q02m-hull = false }
+exclude-newer-package = { n24q02m-hull = false, fastmcp = false, fastmcp-slim = false, fastmcp-tasks = false }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/telegram"]
