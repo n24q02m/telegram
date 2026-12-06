@@ -2,6 +2,23 @@
 
 <!-- version list -->
 
+## v4.30.0-beta.1 (2026-12-06)
+
+### Bug Fixes
+
+- **deps**: Lock file maintenance ([#1243](https://github.com/n24q02m/telegram/pull/1243),
+  [`aa79696`](https://github.com/n24q02m/telegram/commit/aa796967ca818cdd71c0dc066b39a2055b48716c))
+
+- **deps**: Update ty to >=0.0.113 ([#1241](https://github.com/n24q02m/telegram/pull/1241),
+  [`d141ea6`](https://github.com/n24q02m/telegram/commit/d141ea687baff9d8715341719dda7a792cc94769))
+
+### Features
+
+- Bump n24q02m-hull to >=0.14.0,<0.15 and update Dockerfile digest
+  ([#1240](https://github.com/n24q02m/telegram/pull/1240),
+  [`1ffb7fc`](https://github.com/n24q02m/telegram/commit/1ffb7fc7ce89898ed31a65c7b7d05f3e8b3c0ff6))
+
+
 ## v4.29.0 (2026-12-06)
 
 
