@@ -2,6 +2,65 @@
 
 <!-- version list -->
 
+## v4.29.0-beta.1 (2026-12-06)
+
+### Bug Fixes
+
+- Disable renovate python floor bumps and honor matrix python in ci
+  ([#1232](https://github.com/n24q02m/telegram/pull/1232),
+  [`3d5e3bd`](https://github.com/n24q02m/telegram/commit/3d5e3bd2c29e640928dc7ae5865b49582c53ca14))
+
+- Run lint-and-test under bash so sfw executes on Windows
+  ([#1231](https://github.com/n24q02m/telegram/pull/1231),
+  [`b0f88ca`](https://github.com/n24q02m/telegram/commit/b0f88ca824bca0f38491ad51ff9476a9b6b5c940))
+
+- Stop pinning live bot username in integration test
+  ([#1225](https://github.com/n24q02m/telegram/pull/1225),
+  [`3178a05`](https://github.com/n24q02m/telegram/commit/3178a0526d15cd1886c8ff55b12cb374806e76e5))
+
+- **deps**: Bump fastmcp to >=4.2.7 ([#1239](https://github.com/n24q02m/telegram/pull/1239),
+  [`345bced`](https://github.com/n24q02m/telegram/commit/345bcedad12b9fd6c68458ddc6e4657f4e93fde6))
+
+- **deps**: Lock file maintenance ([#1237](https://github.com/n24q02m/telegram/pull/1237),
+  [`d5400ea`](https://github.com/n24q02m/telegram/commit/d5400ea5b1f91bd1215f51db196cc121bd95c6fd))
+
+- **deps**: Lock file maintenance ([#1235](https://github.com/n24q02m/telegram/pull/1235),
+  [`4e56ba2`](https://github.com/n24q02m/telegram/commit/4e56ba20b5f58028fbe628c50e93a3c05489f11f))
+
+- **deps**: Lock file maintenance ([#1230](https://github.com/n24q02m/telegram/pull/1230),
+  [`60aaa17`](https://github.com/n24q02m/telegram/commit/60aaa17ac0e2d1c147720afc4ca124e03cc77fae))
+
+- **deps**: Lock file maintenance ([#1228](https://github.com/n24q02m/telegram/pull/1228),
+  [`f60aa03`](https://github.com/n24q02m/telegram/commit/f60aa03018ea41b6eff595ff516492db305a22f0))
+
+- **deps**: Update minor dependencies ([#1227](https://github.com/n24q02m/telegram/pull/1227),
+  [`2e8ced4`](https://github.com/n24q02m/telegram/commit/2e8ced48f3ff22aabefbc081f88fb48838a0f5dc))
+
+- **deps**: Update patch dependencies ([#1238](https://github.com/n24q02m/telegram/pull/1238),
+  [`e442abb`](https://github.com/n24q02m/telegram/commit/e442abb4363553678a72662ac162e10a0ee4bcbe))
+
+- **deps**: Update patch dependencies ([#1233](https://github.com/n24q02m/telegram/pull/1233),
+  [`36f7478`](https://github.com/n24q02m/telegram/commit/36f7478cfa52626f348443be6c29ad9d5cad1189))
+
+- **deps**: Update patch dependencies ([#1229](https://github.com/n24q02m/telegram/pull/1229),
+  [`75a8d1b`](https://github.com/n24q02m/telegram/commit/75a8d1b32d89f8b0ad142188797903ec22c573c2))
+
+- **deps**: Update patch dependencies ([#1226](https://github.com/n24q02m/telegram/pull/1226),
+  [`683dc58`](https://github.com/n24q02m/telegram/commit/683dc580ad9ffb98addb7086912a463d3631cef0))
+
+- **deps**: Update ty to >=0.0.112 ([#1236](https://github.com/n24q02m/telegram/pull/1236),
+  [`87f441a`](https://github.com/n24q02m/telegram/commit/87f441a0a65ceee6667f4d723cefd3cca4b9f2ba))
+
+- **deps**: Update uvicorn to >=0.55.0 ([#1234](https://github.com/n24q02m/telegram/pull/1234),
+  [`c1c901a`](https://github.com/n24q02m/telegram/commit/c1c901a6ea71a407af260b48c879757f8f97c5eb))
+
+### Features
+
+- Apply CICD-2026 Wave 5 hardening and pin better-semantic-release v1.15.0
+  ([#1231](https://github.com/n24q02m/telegram/pull/1231),
+  [`b0f88ca`](https://github.com/n24q02m/telegram/commit/b0f88ca824bca0f38491ad51ff9476a9b6b5c940))
+
+
 ## v4.28.0 (2026-11-27)
 
 ### Bug Fixes
