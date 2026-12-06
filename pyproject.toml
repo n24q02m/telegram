@@ -29,7 +29,7 @@ dependencies = [
     # Standalone FastMCP: hull's HTTP transport mounts `FastMCP.http_app()`.
     # Range matches hull's own pin.
     "fastmcp>=4.2.7,<5",
-    "n24q02m-hull>=0.13.0,<0.14",
+    "n24q02m-hull>=0.14.0,<0.15",
     "httpx>=0.29.0",
     "telethon>=1.46.0",
     "pydantic>=2.14.4,<2.15",
