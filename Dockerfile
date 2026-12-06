@@ -38,7 +38,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # Build stdio: `docker buildx build --target stdio -t <repo>:stdio .`
 # Build http:  `docker buildx build --target http  -t <repo>:http .`
 # Build latest (= http): `docker buildx build --target http -t <repo>:latest .`
-FROM python:3.13-slim-bookworm@sha256:a5a7017efc5969e00ae2b91c8eb0631049a569652aa4ffc4501769049ae45c72 AS runtime
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3 AS runtime
 
 LABEL org.opencontainers.image.source="https://github.com/n24q02m/telegram"
 LABEL io.modelcontextprotocol.server.name="io.github.n24q02m/telegram"
