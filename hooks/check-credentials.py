@@ -76,7 +76,12 @@ def _is_configured() -> bool:
     )
     for store_dir in STORE_DIRS:
         candidates.append(os.path.join(home, store_dir, "config.json"))
-    candidates.extend((home + "/.config/mcp/config.enc", os.path.join(home, ".config", "mcp", "config.enc")))
+    candidates.extend(
+        (
+            home + "/.config/mcp/config.enc",
+            os.path.join(home, ".config", "mcp", "config.enc"),
+        )
+    )
     for p in candidates:
         if os.path.exists(p):
             return True
