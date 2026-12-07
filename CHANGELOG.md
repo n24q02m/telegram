@@ -2,6 +2,22 @@
 
 <!-- version list -->
 
+## v4.30.1-beta.1 (2026-12-07)
+
+### Bug Fixes
+
+- Format check-credentials hook ([#1244](https://github.com/n24q02m/telegram/pull/1244),
+  [`bb883b5`](https://github.com/n24q02m/telegram/commit/bb883b5d70b0e78a5780bc5dea88ec702858d293))
+
+- Support N24Q02M_HOME and unified ~/.n24q02m path in credential hook
+  ([#1244](https://github.com/n24q02m/telegram/pull/1244),
+  [`bb883b5`](https://github.com/n24q02m/telegram/commit/bb883b5d70b0e78a5780bc5dea88ec702858d293))
+
+- Support N24Q02M_HOME and ~/.n24q02m in check-credentials hook
+  ([#1244](https://github.com/n24q02m/telegram/pull/1244),
+  [`bb883b5`](https://github.com/n24q02m/telegram/commit/bb883b5d70b0e78a5780bc5dea88ec702858d293))
+
+
 ## v4.30.0 (2026-12-06)
 
 
