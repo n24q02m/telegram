@@ -45,9 +45,10 @@ CREDENTIAL_KEYS = [
     "TELEGRAM_PHONE",
     "TELEGRAM_BOT_TOKEN",
     "CLAUDE_PLUGIN_OPTION_TELEGRAM_BOT_TOKEN",
+    "CLAUDE_PLUGIN_OPTION_TELEGRAM_PHONE",
 ]
-# `telegram auth` saves credentials to hull's store at ~/.telegram/config.json;
-# hull also reads the pre-rename ~/.telegram-mcp/ and ~/.better-telegram-mcp/.
+# `telegram auth` saves credentials to hull's store at ~/.n24q02m/telegram/config.json;
+# legacy directories ~/.telegram/, ~/.telegram-mcp/, and ~/.better-telegram-mcp/ are kept as fallbacks.
 STORE_DIRS = (".telegram", ".telegram-mcp", ".better-telegram-mcp")
 # Tools that work without credentials
 EXEMPT_SUFFIXES = ("__setup", "__help", "__config")
@@ -58,12 +59,32 @@ def _is_configured() -> bool:
         if os.environ.get(k):
             return True
     home = os.path.expanduser("~")
+    n24_home = os.environ.get("N24Q02M_HOME")
+    candidates = []
+    if n24_home:
+        candidates.extend(
+            (
+                os.path.join(n24_home, "telegram", "config.json"),
+                f"{n24_home}/telegram/config.json",
+            )
+        )
+    candidates.extend(
+        (
+            os.path.join(home, ".n24q02m", "telegram", "config.json"),
+            home + "/.n24q02m/telegram/config.json",
+        )
+    )
     for store_dir in STORE_DIRS:
-        if os.path.exists(os.path.join(home, store_dir, "config.json")):
+        candidates.append(os.path.join(home, store_dir, "config.json"))
+    candidates.extend(
+        (
+            home + "/.config/mcp/config.enc",
+            os.path.join(home, ".config", "mcp", "config.enc"),
+        )
+    )
+    for p in candidates:
+        if os.path.exists(p):
             return True
-    config_file = home + "/.config/mcp/config.enc"
-    if os.path.exists(config_file):
-        return True
     return False
 
 
