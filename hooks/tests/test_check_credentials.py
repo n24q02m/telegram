@@ -69,6 +69,24 @@ class TestCheckCredentials(unittest.TestCase):
                 self.assertFalse(check_credentials._is_configured())
 
     @patch.dict(os.environ, {}, clear=True)
+    def test_is_configured_n24q02m_default_store(self):
+        with tempfile.TemporaryDirectory() as home:
+            os.makedirs(os.path.join(home, ".n24q02m", "telegram"))
+            with open(os.path.join(home, ".n24q02m", "telegram", "config.json"), "wb"):
+                pass
+            with patch("os.path.expanduser", return_value=home):
+                self.assertTrue(check_credentials._is_configured())
+
+    @patch.dict(os.environ, {}, clear=True)
+    def test_is_configured_n24q02m_home_env(self):
+        with tempfile.TemporaryDirectory() as n24_home:
+            os.makedirs(os.path.join(n24_home, "telegram"))
+            with open(os.path.join(n24_home, "telegram", "config.json"), "wb"):
+                pass
+            with patch.dict(os.environ, {"N24Q02M_HOME": n24_home}, clear=True):
+                self.assertTrue(check_credentials._is_configured())
+
+    @patch.dict(os.environ, {}, clear=True)
     @patch("os.path.exists")
     def test_not_configured(self, mock_exists):
         mock_exists.return_value = False
