@@ -36,7 +36,7 @@ dependencies = [
     # 2.15 warns while constructing MCP SDK Settings; lift after upstream rebuilds its model.
     "pydantic-settings>=2.14.2,<2.15",
     "loguru>=0.8.0",
-    "cryptography>=50.0.2",
+    "cryptography>=51.0.1",
     "starlette>=1.10.0",
     "uvicorn>=0.55.0",
     "cryptg>=0.6.1",
