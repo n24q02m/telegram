@@ -2,6 +2,20 @@
 
 <!-- version list -->
 
+## v4.30.2-beta.1 (2026-12-12)
+
+### Bug Fixes
+
+- **deps**: Update cryptography to v51 ([#1247](https://github.com/n24q02m/telegram/pull/1247),
+  [`14af51f`](https://github.com/n24q02m/telegram/commit/14af51fd3457dc85f5cd13198de4f8f1797723a7))
+
+- **deps**: Update minor dependencies ([#1246](https://github.com/n24q02m/telegram/pull/1246),
+  [`aff51d9`](https://github.com/n24q02m/telegram/commit/aff51d9245155b22b47b795b266ac386cacf59fa))
+
+- **deps**: Update patch dependencies ([#1245](https://github.com/n24q02m/telegram/pull/1245),
+  [`52c5e62`](https://github.com/n24q02m/telegram/commit/52c5e62b744dec8259c5e58a9c259de0d8009ce3))
+
+
 ## v4.30.1 (2026-12-07)
 
 
