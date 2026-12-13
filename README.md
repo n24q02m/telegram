@@ -61,8 +61,8 @@ mcp-name: io.github.n24q02m/telegram
 
 
 
-<a href="https://glama.ai/mcp/servers/n24q02m/better-telegram-mcp">
-  <img width="380" height="200" src="https://glama.ai/mcp/servers/n24q02m/better-telegram-mcp/badge" alt="better-telegram-mcp MCP server" />
+<a href="https://glama.ai/mcp/servers/n24q02m/telegram">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/n24q02m/telegram/badge" alt="telegram MCP server" />
 </a>
 
 ## Features
@@ -137,8 +137,7 @@ stdio server prints these instructions to stderr and exits with status 1.
 
 ## Smithery
 
-Also listed on [Smithery](https://smithery.ai/servers/n24q02m/better-telegram-mcp).
-Per [`smithery.yaml`](smithery.yaml), Smithery starts the server over **stdio** with
+Per [`smithery.yaml`](smithery.yaml), [Smithery](https://smithery.ai) starts the server over **stdio** with
 `uvx --python 3.14 n24q02m-telegram@latest` and takes **no install-time configuration**
 (empty `configSchema`). Credentials come from the `TELEGRAM_BOT_TOKEN` env var or
 a prior `telegram auth` (see [Setup](#setup)).
