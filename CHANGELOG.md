@@ -2,6 +2,15 @@
 
 <!-- version list -->
 
+## v4.30.3 (2026-12-13)
+
+### Bug Fixes
+
+- Update Glama badge slug and clean Smithery note in README
+  ([#1248](https://github.com/n24q02m/telegram/pull/1248),
+  [`89d6d39`](https://github.com/n24q02m/telegram/commit/89d6d3993ce829e1f2a978bcf63b146561c497a0))
+
+
 ## v4.30.2 (2026-12-12)
 
 
