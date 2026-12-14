@@ -5,6 +5,9 @@
     "config:recommended",
     ":semanticCommits"
   ],
+  "ignorePaths": [
+    "**/legacy/**"
+  ],
   "schedule": [
     "before 5am"
   ],
@@ -167,7 +170,7 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Release runs on the better-semantic-release fork — never let an update swap it back to upstream python-semantic-release",
+      "description": "Release runs on the better-semantic-release fork \u2014 never let an update swap it back to upstream python-semantic-release",
       "matchManagers": [
         "github-actions"
       ],
