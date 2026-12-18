@@ -2,6 +2,37 @@
 
 <!-- version list -->
 
+## v4.30.4-beta.1 (2026-12-18)
+
+### Bug Fixes
+
+- **deps**: Ignore legacy/ shim packages in renovate
+  ([#1252](https://github.com/n24q02m/telegram/pull/1252),
+  [`afe44c7`](https://github.com/n24q02m/telegram/commit/afe44c7cd1e9338e7f31ac89d3a505e67b338b8f))
+
+- **deps**: Lock file maintenance ([#1257](https://github.com/n24q02m/telegram/pull/1257),
+  [`c228613`](https://github.com/n24q02m/telegram/commit/c228613a0d3f921971896373acd571bcd8b5a6fe))
+
+- **deps**: Lock file maintenance ([#1254](https://github.com/n24q02m/telegram/pull/1254),
+  [`4906eeb`](https://github.com/n24q02m/telegram/commit/4906eebbe5dd30caaac309f6ccfe75489c42c7bb))
+
+- **deps**: Update patch dependencies ([#1249](https://github.com/n24q02m/telegram/pull/1249),
+  [`d28631e`](https://github.com/n24q02m/telegram/commit/d28631e45de8ac6e349861770bfd3e69798e7ac7))
+
+- **deps**: Update SocketDev/action action to v1.4.0
+  ([#1253](https://github.com/n24q02m/telegram/pull/1253),
+  [`b2ed18d`](https://github.com/n24q02m/telegram/commit/b2ed18db6f4c017a3e382a6629e23d3110d88630))
+
+- **deps**: Update ty to >=1.2.0 ([#1251](https://github.com/n24q02m/telegram/pull/1251),
+  [`57f61dd`](https://github.com/n24q02m/telegram/commit/57f61dd0ff712d1fd7ad90c542a829713f068f3b))
+
+- **deps**: Update ty to >=1.3.0 ([#1256](https://github.com/n24q02m/telegram/pull/1256),
+  [`2da5f84`](https://github.com/n24q02m/telegram/commit/2da5f8441491c642e21b397dc727aa3d7c3db65f))
+
+- **deps**: Update uvicorn to >=0.56.0 ([#1255](https://github.com/n24q02m/telegram/pull/1255),
+  [`0098cc3`](https://github.com/n24q02m/telegram/commit/0098cc3b9009ba56390db32955cd1faf77b1a26c))
+
+
 ## v4.30.3 (2026-12-13)
 
 ### Bug Fixes
