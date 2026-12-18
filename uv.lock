@@ -935,7 +935,7 @@ wheels = [
 
 [[package]]
 name = "n24q02m-telegram"
-version = "4.30.4b1"
+version = "4.30.4"
 source = { editable = "." }
 dependencies = [
     { name = "cryptg" },
