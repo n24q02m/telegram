@@ -5,7 +5,7 @@ description = "Production-grade MCP server for Telegram — dual-mode Bot API + 
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.11.5,<3.16"
-authors = [{ name = "n24q02m", email = "quangminh2422004@gmail.com" }]
+authors = [{ name = "n24q02m", email = "contact@n24q02m.com" }]
 keywords = [
     "mcp", "mcp-server", "model-context-protocol",
     "telegram", "telegram-bot", "telegram-api",
