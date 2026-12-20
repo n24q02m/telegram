@@ -3,14 +3,14 @@ revision = 5
 requires-python = ">=3.11.5, <3.16"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
-    "(python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten') or (python_full_version < '3.12' and platform_python_implementation != 'PyPy')",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
+    "(python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten') or (python_full_version < '3.12' and platform_python_implementation != 'PyPy')",
     "(python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten') or (python_full_version < '3.12' and platform_python_implementation == 'PyPy')",
 ]
 
@@ -967,10 +967,10 @@ dev = [
 requires-dist = [
     { name = "cryptg", specifier = ">=0.6.1" },
     { name = "cryptography", specifier = ">=51.0.1" },
-    { name = "fastmcp", specifier = ">=4.2.7,<5" },
+    { name = "fastmcp", specifier = ">=4.2.9,<5" },
     { name = "httpx", specifier = ">=0.29.0" },
     { name = "loguru", specifier = ">=0.8.0" },
-    { name = "n24q02m-hull", specifier = ">=0.15.2,<0.16" },
+    { name = "n24q02m-hull", specifier = ">=0.15.3,<0.16" },
     { name = "pydantic", specifier = ">=2.14.4,<2.15" },
     { name = "pydantic-settings", specifier = ">=2.14.2,<2.15" },
     { name = "starlette", specifier = ">=1.10.0" },
@@ -986,7 +986,7 @@ dev = [
     { name = "pytest-cov", specifier = ">=7.1.0" },
     { name = "pytest-timeout", specifier = ">=2.4.0" },
     { name = "pytest-xdist", specifier = ">=3.9.0" },
-    { name = "ruff", specifier = ">=0.17.6" },
+    { name = "ruff", specifier = ">=0.17.7" },
     { name = "ty", specifier = ">=1.4.0" },
 ]
 
