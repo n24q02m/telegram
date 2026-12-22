@@ -2,6 +2,37 @@
 
 <!-- version list -->
 
+## v4.31.0-beta.1 (2026-12-22)
+
+### Bug Fixes
+
+- Disable SocketDev/action shims on v1.4.0 ([#1264](https://github.com/n24q02m/telegram/pull/1264),
+  [`c923819`](https://github.com/n24q02m/telegram/commit/c9238196a1deb72276e669f950b3be377b9ab6a8))
+
+- Remove redundant repo FUNDING.yml in favor of org default
+  ([#1263](https://github.com/n24q02m/telegram/pull/1263),
+  [`4408ad1`](https://github.com/n24q02m/telegram/commit/4408ad17c9af69589c7924746b400bf1e955ad98))
+
+- Replace personal email with public contact address
+  ([#1258](https://github.com/n24q02m/telegram/pull/1258),
+  [`8bf9424`](https://github.com/n24q02m/telegram/commit/8bf9424c634fb587b58482891f8eff4a5446e8a4))
+
+- **deps**: Lock file maintenance ([#1261](https://github.com/n24q02m/telegram/pull/1261),
+  [`9b08c08`](https://github.com/n24q02m/telegram/commit/9b08c0880b74362aa1551f6fae0328fc98becca1))
+
+- **deps**: Update non-major dev dependencies
+  ([#1260](https://github.com/n24q02m/telegram/pull/1260),
+  [`e393cd9`](https://github.com/n24q02m/telegram/commit/e393cd9ef2ee629e2605fce7336bf06532de613d))
+
+- **deps**: Update patch dependencies ([#1259](https://github.com/n24q02m/telegram/pull/1259),
+  [`6f5be3e`](https://github.com/n24q02m/telegram/commit/6f5be3e23a913645b32aac417f15529106624dbd))
+
+### Features
+
+- Add sponsors section and funding config ([#1262](https://github.com/n24q02m/telegram/pull/1262),
+  [`68887b0`](https://github.com/n24q02m/telegram/commit/68887b009767ceb117f4923d785dfc1bdf378b90))
+
+
 ## v4.30.4 (2026-12-18)
 
 
