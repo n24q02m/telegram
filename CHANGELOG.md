@@ -2,6 +2,26 @@
 
 <!-- version list -->
 
+## v4.31.1-beta.1 (2026-12-27)
+
+### Bug Fixes
+
+- **deps**: Lock file maintenance ([#1270](https://github.com/n24q02m/telegram/pull/1270),
+  [`4d76f2d`](https://github.com/n24q02m/telegram/commit/4d76f2da47fdbe9ab1c099838ef5123a3f2c1e75))
+
+- **deps**: Lock file maintenance ([#1269](https://github.com/n24q02m/telegram/pull/1269),
+  [`f640843`](https://github.com/n24q02m/telegram/commit/f640843a7ed54b860fd8aa47a1483c499f375f60))
+
+- **deps**: Lock file maintenance ([#1267](https://github.com/n24q02m/telegram/pull/1267),
+  [`7581760`](https://github.com/n24q02m/telegram/commit/75817607731c56579269c422bece07370134f1ba))
+
+- **deps**: Update minor dependencies ([#1266](https://github.com/n24q02m/telegram/pull/1266),
+  [`47c7a81`](https://github.com/n24q02m/telegram/commit/47c7a81162b4a5f96203d5407383e67b7bd1bb8a))
+
+- **deps**: Update ty to >=1.5.0 ([#1268](https://github.com/n24q02m/telegram/pull/1268),
+  [`a5738d6`](https://github.com/n24q02m/telegram/commit/a5738d6016b946404afd7fa41e2f833dcd77c8d3))
+
+
 ## v4.31.0 (2026-12-22)
 
 
