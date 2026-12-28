@@ -2,6 +2,18 @@
 
 <!-- version list -->
 
+## v4.31.2-beta.1 (2026-12-28)
+
+### Bug Fixes
+
+- **deps**: Lock file maintenance ([#1272](https://github.com/n24q02m/telegram/pull/1272),
+  [`d55affb`](https://github.com/n24q02m/telegram/commit/d55affb55fe6d3c04930d0cac5741c26cdc76d29))
+
+- **deps**: Update n24q02m-hull to >=0.17.0,<0.18
+  ([#1271](https://github.com/n24q02m/telegram/pull/1271),
+  [`8bf73b8`](https://github.com/n24q02m/telegram/commit/8bf73b8c5f267006b5bf0d703bcf20c589fbce74))
+
+
 ## v4.31.1 (2026-12-27)
 
 
