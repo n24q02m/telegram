@@ -3,14 +3,14 @@ revision = 5
 requires-python = ">=3.11.5, <3.16"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
-    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
-    "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
     "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten'",
     "(python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation != 'PyPy' and sys_platform != 'emscripten') or (python_full_version < '3.12' and platform_python_implementation != 'PyPy')",
+    "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
+    "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'emscripten'",
+    "python_full_version == '3.14.*' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten'",
     "(python_full_version >= '3.12' and python_full_version < '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'emscripten') or (python_full_version < '3.12' and platform_python_implementation == 'PyPy')",
 ]
 
@@ -923,7 +923,7 @@ wheels = [
 
 [[package]]
 name = "n24q02m-hull"
-version = "0.17.0"
+version = "0.17.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
@@ -935,9 +935,9 @@ dependencies = [
     { name = "starlette" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b3/d7/a4af47b1b7f822caa2b8a739c7ca4522f695cbe9fe5adcde74cac58b844f/n24q02m_hull-0.17.0.tar.gz", hash = "sha256:9c423771cf2e599a183db2dd111f23fe6f8cf99401e974c7b22dd481ceb3c1ef", size = 1128695, upload-time = "2026-12-27T07:11:26.206Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0b/f1/dce4debd8ebd35a6c99cd3b2637d1630ab13daae87a37e5588644be50164/n24q02m_hull-0.17.1.tar.gz", hash = "sha256:6ad5281a0adc974bf431c80a70b07b6d6a7b8c350d8d7784551ec8a58d931f65", size = 1131295, upload-time = "2026-12-28T12:16:08.879Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ad/12/d46b0b6da666b755ed81070fc21930b8790d644e768b7f198ea917e825db/n24q02m_hull-0.17.0-py3-none-any.whl", hash = "sha256:041ad732301a3abd70ba25b83e4b64bcef0e5703cdc36b5c9800415205ec1064", size = 271121, upload-time = "2026-12-27T07:11:24.933Z" },
+    { url = "https://files.pythonhosted.org/packages/96/c2/67f9ff41e8d49d833c65c123c9f695e20aef4546fba88d82ffd36ea19305/n24q02m_hull-0.17.1-py3-none-any.whl", hash = "sha256:ec9c3b63dec5491a99b67a34c4f68d736b29941b570c7387a3292c8eb13ed18f", size = 272084, upload-time = "2026-12-28T12:16:07.188Z" },
 ]
 
 [[package]]
