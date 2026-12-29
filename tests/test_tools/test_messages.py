@@ -254,3 +254,24 @@ async def test_draft_dispatch_and_validation(mock_backend):
         mock_backend, MessagesArgs(action="draft", draft_action="clear")
     )
     assert "requires chat_id" in err_clear["error"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("bad_limit", [0, -1, -20])
+async def test_messages_rejects_nonpositive_limit(mock_backend, bad_limit):
+    for args in (
+        MessagesArgs(action="search", query="hello", limit=bad_limit),
+        MessagesArgs(action="history", chat_id=123, limit=bad_limit),
+        MessagesArgs(
+            action="schedule",
+            chat_id=123,
+            schedule_action="list",
+            limit=bad_limit,
+        ),
+        MessagesArgs(action="draft", draft_action="list", limit=bad_limit),
+    ):
+        result = await handle_messages(mock_backend, args)
+        assert "error" in result
+        assert "positive integer" in result["error"]
+    mock_backend.search_messages.assert_not_awaited()
+    mock_backend.get_history.assert_not_awaited()

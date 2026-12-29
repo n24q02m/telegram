@@ -49,17 +49,21 @@ async def _handle_set(backend: TelegramBackend, **kwargs: Any) -> dict[str, Any]
             coerced = int(value)
         except (TypeError, ValueError):
             return err(f"'{key}' must be an integer, got: {value!r}")
-        _runtime_config[key] = coerced
+        if coerced < 1:
+            return err(f"'{key}' must be a positive integer (> 0)")
         updated[key] = coerced
 
     # Typed sugar params (message_limit=, timeout=).
     for typed_key in _SETTABLE_KEYS:
         if kwargs.get(typed_key) is not None:
-            _runtime_config[typed_key] = int(kwargs[typed_key])
-            updated[typed_key] = _runtime_config[typed_key]
+            coerced = int(kwargs[typed_key])
+            if coerced < 1:
+                return err(f"'{typed_key}' must be a positive integer (> 0)")
+            updated[typed_key] = coerced
 
     if not updated:
         return err("set requires at least one of: key+value, message_limit, timeout")
+    _runtime_config.update(updated)
     return ok({"updated": updated, "current": _runtime_config})
 
 
