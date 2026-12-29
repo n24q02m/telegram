@@ -117,6 +117,20 @@ async def test_set_generic_non_int_value(mock_backend):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("bad_value", [0, -1, -10])
+async def test_set_rejects_nonpositive_limits(mock_backend, bad_value):
+    for kwargs in (
+        {"message_limit": bad_value},
+        {"timeout": bad_value},
+        {"key": "message_limit", "value": str(bad_value)},
+        {"key": "timeout", "value": str(bad_value)},
+    ):
+        result = await handle_config(mock_backend, "set", **kwargs)
+        assert "error" in result
+        assert "positive integer" in result["error"]
+
+
+@pytest.mark.asyncio
 async def test_set_generic_persists_across_calls(mock_backend):
     await handle_config(mock_backend, "set", key="message_limit", value="33")
     result = await handle_config(mock_backend, "status")

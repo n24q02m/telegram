@@ -92,6 +92,8 @@ async def _handle_search(
 ) -> dict[str, Any]:
     if not args.query:
         return err("'search' requires query")
+    if args.limit < 1:
+        return err("'limit' must be a positive integer (> 0)")
     results = await backend.search_messages(
         args.query, chat_id=args.chat_id, limit=args.limit
     )
@@ -103,6 +105,8 @@ async def _handle_history(
 ) -> dict[str, Any]:
     if not args.chat_id:
         return err("'history' requires chat_id")
+    if args.limit < 1:
+        return err("'limit' must be a positive integer (> 0)")
     results = await backend.get_history(
         args.chat_id, limit=args.limit, offset_id=args.offset_id
     )
@@ -115,6 +119,8 @@ async def _handle_schedule(
     sub = args.schedule_action or "send"
     if not args.chat_id:
         return err("'schedule' requires chat_id")
+    if args.limit < 1:
+        return err("'limit' must be a positive integer (> 0)")
     if sub == "send" and (not args.text or not args.schedule_at):
         return err("'schedule' (send) requires chat_id, text, and schedule_at")
     if sub == "delete" and args.message_id is None:
@@ -134,6 +140,8 @@ async def _handle_schedule(
 
 async def _handle_draft(backend: TelegramBackend, args: MessagesArgs) -> dict[str, Any]:
     sub = args.draft_action or ("save" if args.text is not None else "get")
+    if args.limit < 1:
+        return err("'limit' must be a positive integer (> 0)")
     if sub in {"save", "set"} and (not args.chat_id or args.text is None):
         return err("'draft' (save) requires chat_id and text")
     if sub in {"clear", "delete"} and not args.chat_id:

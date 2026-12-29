@@ -255,3 +255,23 @@ async def test_topics_complex(mock_backend):
     mock_backend.manage_topics.assert_awaited_once_with(
         123, "rename", topic_id=42, name="New Name"
     )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("bad_limit", [0, -1, -50])
+async def test_list_rejects_nonpositive_limit(mock_backend, bad_limit):
+    result = await handle_chats(mock_backend, "list", ChatOptions(limit=bad_limit))
+    assert "error" in result
+    assert "positive integer" in result["error"]
+    mock_backend.list_chats.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("bad_limit", [0, -1])
+async def test_members_rejects_nonpositive_limit(mock_backend, bad_limit):
+    result = await handle_chats(
+        mock_backend, "members", ChatOptions(chat_id=123, limit=bad_limit)
+    )
+    assert "error" in result
+    assert "positive integer" in result["error"]
+    mock_backend.get_members.assert_not_awaited()

@@ -26,6 +26,8 @@ class ChatOptions(BaseModel):
 async def _handle_list(
     backend: TelegramBackend, options: ChatOptions
 ) -> dict[str, Any]:
+    if options.limit < 1:
+        return err("'limit' must be a positive integer (> 0)")
     results = await backend.list_chats(limit=options.limit)
     return ok({"chats": results, "count": len(results)})
 
@@ -74,6 +76,8 @@ async def _handle_members(
 ) -> dict[str, Any]:
     if not options.chat_id:
         return err("'members' requires chat_id")
+    if options.limit < 1:
+        return err("'limit' must be a positive integer (> 0)")
     results = await backend.get_members(options.chat_id, limit=options.limit)
     return ok({"members": results, "count": len(results)})
 
