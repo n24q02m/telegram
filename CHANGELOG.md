@@ -2,6 +2,18 @@
 
 <!-- version list -->
 
+## v4.31.3-beta.1 (2026-12-29)
+
+### Bug Fixes
+
+- Reject nonpositive limit values in chat, message, and config tools
+  ([#1274](https://github.com/n24q02m/telegram/pull/1274),
+  [`5354a15`](https://github.com/n24q02m/telegram/commit/5354a15ce5346d349fb23fd52bdccfbba43b4a03))
+
+- **deps**: Lock file maintenance ([#1273](https://github.com/n24q02m/telegram/pull/1273),
+  [`03b1f15`](https://github.com/n24q02m/telegram/commit/03b1f15f9bdb79cac64adc1ba60d247a525d9d7f))
+
+
 ## v4.31.2 (2026-12-28)
 
 
