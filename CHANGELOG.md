@@ -2,6 +2,27 @@
 
 <!-- version list -->
 
+## v4.31.4-beta.1 (2027-01-01)
+
+### Bug Fixes
+
+- **deps**: Hold fastmcp at 4.2.11 during cooldown
+  ([#1279](https://github.com/n24q02m/telegram/pull/1279),
+  [`3db524e`](https://github.com/n24q02m/telegram/commit/3db524ea332edbc02910f7afce10a239ed0deb3e))
+
+- **deps**: Lock file maintenance ([#1278](https://github.com/n24q02m/telegram/pull/1278),
+  [`0298224`](https://github.com/n24q02m/telegram/commit/0298224d339a757e0c395766d3b9f28e1bf8f202))
+
+- **deps**: Lock file maintenance ([#1277](https://github.com/n24q02m/telegram/pull/1277),
+  [`d97b68c`](https://github.com/n24q02m/telegram/commit/d97b68c8db5f7324ec8e15fe3136fe94399c6035))
+
+- **deps**: Lock file maintenance ([#1276](https://github.com/n24q02m/telegram/pull/1276),
+  [`09f0560`](https://github.com/n24q02m/telegram/commit/09f05605ae01682f4f2889cb7e0781638d1fd1bd))
+
+- **deps**: Update minor dependencies ([#1275](https://github.com/n24q02m/telegram/pull/1275),
+  [`f895241`](https://github.com/n24q02m/telegram/commit/f8952418f297ee0bd4d5f396c9ee1137c21a2c99))
+
+
 ## v4.31.3 (2026-12-29)
 
 
