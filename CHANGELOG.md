@@ -2,6 +2,18 @@
 
 <!-- version list -->
 
+## v4.31.4-beta.2 (2027-01-01)
+
+### Bug Fixes
+
+- **ci**: Run requirements.lock hash check outside repo root
+  ([#1281](https://github.com/n24q02m/telegram/pull/1281),
+  [`4a4bca5`](https://github.com/n24q02m/telegram/commit/4a4bca5fec5a55ac2e2139b1809665c996ae2708))
+
+- **deps**: Update patch dependencies ([#1265](https://github.com/n24q02m/telegram/pull/1265),
+  [`59e893d`](https://github.com/n24q02m/telegram/commit/59e893d1df77ef139ae91fc8d225a58b8ec478a1))
+
+
 ## v4.31.4-beta.1 (2027-01-01)
 
 ### Bug Fixes
