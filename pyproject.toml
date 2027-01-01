@@ -75,6 +75,8 @@ build-backend = "hatchling.build"
 # so it is exempt here and in renovate.json alike.
 exclude-newer = "7 days"
 exclude-newer-package = { n24q02m-hull = false, fastmcp = false, fastmcp-slim = false, fastmcp-tasks = false }
+# Cooldown hold for fastmcp 4.2.12 until 2027-01-04T22:07:57Z (#1265).
+constraint-dependencies = ["fastmcp<4.2.12", "fastmcp-slim<4.2.12", "fastmcp-tasks<4.2.12"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/telegram"]
