@@ -530,8 +530,11 @@ jobs:
         run: uv export --frozen --no-dev --no-emit-project --no-header --format requirements-txt -o requirements.lock
       - name: Install from the lock with --require-hashes
         run: |
+          # Run outside the repo root so uv does not load unpinned [tool.uv]
+          # constraint-dependencies from pyproject.toml in --require-hashes mode.
           uv venv --python 3.13 /tmp/lockcheck
-          sfw uv pip install --python /tmp/lockcheck --require-hashes --no-deps -r requirements.lock
+          lock="$(pwd)/requirements.lock"
+          (cd /tmp && sfw uv pip install --python /tmp/lockcheck --require-hashes --no-deps -r "$lock")
       - name: Upload and read back the release asset
         env:
           GH_TOKEN: ${{ github.token }}
