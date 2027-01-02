@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v4.31.4 (2027-01-02)
+
+### Bug Fixes
+
+- **deps**: Lock file maintenance ([#1280](https://github.com/n24q02m/telegram/pull/1280),
+  [`fba50b0`](https://github.com/n24q02m/telegram/commit/fba50b05cefac75a0beec77f1a4467313c82be02))
+
+
 ## v4.31.4-beta.2 (2027-01-01)
 
 ### Bug Fixes
